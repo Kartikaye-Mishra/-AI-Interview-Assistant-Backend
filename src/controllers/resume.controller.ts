@@ -105,12 +105,9 @@ Return only valid JSON:
             .map(([k]) => k);
 
         return res.json({ 
-            // ...parsed,
-            // missingFields: missingFields
-            name:null,
-            email:null,
-            phone:null,
-            resumeVerdict:null
+            ...parsed,
+            missingFields: missingFields
+           
         });
     } catch (err: any) {
         console.error("Gemini API Error:", err.response?.data || err.message);
